@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab Maya — Tingkatan Keanekaragaman Hayati</title>
+<!-- 100% offline: tidak ada permintaan jaringan. Font web diganti tumpukan font sistem/aman-web di bawah. -->
+<style>
+:root{
+  --paper:#F3ECD9;
+  --paper2:#EAE0C4;
+  --paper3:#DED0A8;
+  --ink:#20301F;
+  --ink-soft:#5B5237;
+  --forest:#2D5A3D;
+  --forest-dark:#16321F;
+  --teal:#2A6F63;
+  --gold:#C98A2E;
+  --coral:#BD5334;
+  --line:#8A7B54;
+  --shadow: rgba(22,50,31,0.25);
+}
+*{box-sizing:border-box;}
+html,body{
+  margin:0;padding:0;height:100%;overflow:hidden;
+  font-family:'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  background:#0e1a10;
+  color:var(--ink);
+}
+.stage{
+  width:100vw;height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(circle at 20% 20%, #142a18 0%, #0b1509 70%);
+}
+.frame{
+  position:relative;
+  width:min(100vw, 177.78vh);
+  height:min(100vh, 56.25vw);
+  background:var(--paper);
+  box-shadow:0 2vmin 6vmin var(--shadow);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(138,123,84,0.05) 0px, rgba(138,123,84,0.05) 1px, transparent 1px, transparent 3px);
+}
+/* ===== HEADER ===== */
+.hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.4vmin 2.4vmin 0.8vmin 2.4vmin;
+  border-bottom:0.25vmin solid var(--forest-dark);
+  background:linear-gradient(180deg, var(--paper2), var(--paper));
+  flex:0 0 auto;
+}
+.hdr-title{display:flex;align-items:center;gap:1.2vmin;}
+.stamp{
+  width:5.2vmin;height:5.2vmin;border-radius:50%;
+  border:0.3vmin double var(--forest-dark);
+  display:flex;align-items:center;justify-content:center;
+  font-family:Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;font-weight:700;color:var(--forest-dark);
+  font-size:1.5vmin;text-align:center;line-height:1.05;
+  transform:rotate(-8deg);
+  background:radial-gradient(circle, rgba(45,90,61,0.08), transparent 70%);
+  flex:0 0 auto;
+}
+.hdr-text h1{
+  margin:0;font-family:Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;font-weight:700;font-size:2.35vmin;
+  color:var(--forest-dark);letter-spacing:0.01em;
+}
+.hdr-text p{
+  margin:0.2vmin 0 0 0;font-size:1.15vmin;color:var(--ink-soft);
+  font-family:'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;letter-spacing:0.02em;
+}
+.hdr-actions{display:flex;gap:0.9vmin;align-items:center;}
+.icon-btn{
+  width:4vmin;height:4vmin;border-radius:50%;
+  border:0.2vmin solid var(--forest-dark);background:var(--paper);
+  color:var(--forest-dark);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8vmin;transition:transform .15s ease, background .15s ease;
+}
+.icon-btn:hover{background:var(--forest-dark);color:var(--paper);transform:translateY(-2px);}
+.icon-btn:active{transform:translateY(0);}
+.icon-btn.off{opacity:0.45;}
+/* ===== SLIDE DECK NAV ===== */
+.slide-bar{
+  display:flex;align-items:center;justify-content:center;gap:1.1vmin;
+  padding:0.9vmin 2.4vmin;flex:0 0 auto;background:var(--paper);
+  border-bottom:0.15vmin solid rgba(22,50,31,0.15);
+}
+.slide-counter{
+  font-family:'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:1.05vmin;color:var(--ink-soft);
+  min-width:5.5vmin;text-align:center;
+}
+.slide-dots{display:flex;gap:0.9vmin;align-items:center;}
+.slide-dot{
+  display:flex;flex-direction:column;align-items:center;gap:0.35vmin;cursor:pointer;
+  opacity:0.55;transition:opacity .15s ease;
+}
+.slide-dot:hover{opacity:0.85;}
+.slide-dot.active{opacity:1;}
+.slide-dot .dot{
+  width:1.5vmin;height:1.5vmin;border-radius:50%;
+  border:0.18vmin solid var(--forest-dark);background:transparent;
+  transition:all .15s ease;
+}
+.slide-dot.active .dot{background:var(--forest);width:2.6vmin;border-radius:1vmin;}
+.slide-dot .lbl{font-size:0.85vmin;font-family:'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;font-weight:600;color:var(--ink-soft);white-space:nowrap;}
+.slide-dot.active .lbl{color:var(--forest-dark);}
+.slide-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:20;
+  width:4.6vmin;height:4.6vmin;border-radius:50%;
+  border:0.2vmin solid var(--paper);background:rgba(22,50,31,0.55);
+  color:var(--paper);cursor:pointer;font-size:2vmin;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s ease, transform .15s ease;
+  backdrop-filter:blur(2px);
+}
+.slide-arrow:hover{background:rgba(22,50,31,0.85);transform:translateY(-50%) scale(1.08);}
+.slide-arrow.prev{left:1.4vmin;}
+.slide-arrow.next{right:1.4vmin;}
+.slide-arrow:disabled{opacity:0.25;cursor:not-allowed;}
+/* ===== CONTENT ===== */
+.content{
+  flex:1 1 auto;
+  background:var(--forest);
+  position:relative;
+  overflow:hidden;
+}
+.panel{
+  position:absolute;inset:0;
+  padding:2.4vmin 2.8vmin;
+  display:none;
+  color:var(--paper);
+  overflow:hidden;
+}
+.panel.active{display:flex;flex-direction:column;animation:slideInR .38s ease;}
+.panel.active.from-next{animation:slideInR .38s ease;}
+.panel.active.from-prev{animation:slideInL .38s ease;}
+@keyframes slideInR{from{opacity:0;transform:translateX(3.5vmin);}to{opacity:1;transform:translateX(0);}}
+@keyframes slideInL{from{opacity:0;transform:translateX(-3.5vmin);}to{opacity:1;transform:translateX(0);}}
+.panel-title{
+  font-family:Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;font-weight:700;font-size:2vmin;
+  margin:0 0 1.4vmin 0;color:var(--gold);
+  display:flex;align-items:center;gap:0.8vmin;
+}
+.panel-title .sub{
+  font-family:'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:1.05vmin;color:var(--paper);
+  opacity:0.7;font-weight:400;
+}
+::-webkit-scrollbar{display:none;}
+
+/* ===== COVER SLIDE ===== */
+.cover-wrap{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:1.6vmin;position:relative;
+}
+.cover-stamp{
+  width:11vmin;height:11vmin;border-radius:50%;
+  border:0.35vmin double var(--gold);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  font-family:Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;color:var(--gold);
+  transform:rotate(-6deg);
+}
+.cover-stamp b{font-size:2.6vmin;line-height:1;}
+.cover-stamp span{font-size:1vmin;font-family:'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;letter-spacing:0.05em;}
+.cover-wrap h1{
+  font-family:Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;font-weight:700;font-size:3.1vmin;margin:0;color:var(--paper);
+  max-width:80%;line-height:1.15;
+}
+.cover-wrap h2{
+  font-family:'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;font-weight:500;font-size:1.35vmin;margin:0;color:var(--gold);
+  letter-spacing:0.06em;text-transform:uppercase;
+}
+.cover-wrap p{font-size:1.15vmin;opacity:0.85;max-width:58%;line-height:1.55;margin:0;}
+.cover-start{
+  margin-top:0.6vmin;font-family:Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;font-weight:700;font-size:1.4vmin;
+  background:var(--gold);color:var(--forest-dark);border:none;border-radius:2vmin;
+  padding:1vmin 2.6vmin;cursor:pointer;transition:transform .15s ease;
+}
+.cover-start:hover{transform:translateY(-0.3vmin);}
+.cover-toc{display:flex;gap:1vmin;margin-top:1vmin;flex-wrap:wrap;justify-content:center;}
+.cover-toc button{
+  font-family:'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:0.95vmin;background:rgba(243,236,217,0.1);
+  color:var(--paper);border:0.15vmin solid rgba(243,236,217,0.35);border-radius:0.6vmin;
+  padding:0.5vmin 1.1vmin;cursor:pointer;
+}
+.cover-toc button:hover{background:rgba(243,236,217,0.2);}
+
+/* ===== TEORI ===== */
+.teori-grid{display:flex;gap:1.8vmin;flex:1;min-height:0;}
+.teori-card{
+  flex:1;background:rgba(243,236,217,0.06);
+  border:0.15vmin solid rgba(243,236,217,0.25);
+  border-radius:1vmin;padding:1.6vmin 1.6vmin;
+  display:flex;flex-direction:column;min-height:0;
+  transition:transform .2s ease, background .2s ease;
+}
+.teori-card:hover{background:rgba(243,236,217,0.11);transform:translateY(-0.4vmin);}
+.teori-badge{
+  width:5vmin;height:5vmin;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;font-weight:700;font-size:1.9vmin;
+  border:0.28vmin double var(--paper);margin-bottom:1vmin;flex:0 0 auto;
+}
+.teori-card h3{
+  font-family:Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;font-size:1.7vmin;margin:0 0 0.7vmin 0;color:var(--paper);
+}
+.teori-card p{font-size:1.15vmin;line-height:1.55;margin:0 0 1vmin 0;opacity:0.92;}
+.teori-ex{list-style:none;margin:0;padding:0;font-size:1.08vmin;overflow:auto;}
+.teori-ex li{
+  padding:0.55vmin 0.7vmin;margin-bottom:0.5vmin;border-radius:0.5vmin;
+  background:rgba(0,0,0,0.15);border-left:0.3vmin solid var(--paper);
+}
+.teori-foot{margin-top:auto;font-size:1vmin;font-family:'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;opacity:0.75;padding-top:0.8vmin;}
+
+/* ===== PROSEDUR ===== */
+.prosedur-wrap{display:flex;gap:2vmin;flex:1;min-height:0;}
+.prosedur-list{flex:1.3;display:flex;flex-direction:column;gap:0.85vmin;overflow:auto;}
+.step{
+  display:flex;gap:1.1vmin;align-items:flex-start;
+  background:rgba(243,236,217,0.06);border:0.12vmin solid rgba(243,236,217,0.2);
+  border-radius:0.8vmin;padding:0.9vmin 1.2vmin;
+}
+.step-num{
+  font-family:Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;font-weight:700;font-size:1.6vmin;
+  color:var(--forest-dark);background:var(--gold);
+  width:3.2vmin;height:3.2vmin;border-radius:50%;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;
+}
+.step-body h4{margin:0 0 0.3vmin 0;font-size:1.25vmin;font-family:Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;}
+.step-body p{margin:0;font-size:1.05vmin;opacity:0.88;line-height:1.5;}
+.prosedur-side{
+  flex:1;background:rgba(0,0,0,0.18);border-radius:1vmin;padding:1.4vmin;
+  border:0.15vmin dashed rgba(243,236,217,0.35);
+  display:flex;flex-direction:column;gap:0.9vmin;
+}
+.prosedur-side h4{margin:0;font-family:Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;color:var(--gold);font-size:1.35vmin;}
+.prosedur-side ul{margin:0;padding-left:1.6vmin;font-size:1.05vmin;line-height:1.55;}
+.prosedur-side .tag{
+  font-family:'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:0.95vmin;
+  background:rgba(243,236,217,0.12);padding:0.5vmin 0.8vmin;border-radius:0.5vmin;display:inline-block;
+}
+
+/* ===== SIMULASI ===== */
+.sim-wrap{display:flex;flex-direction:column;gap:1.3vmin;flex:1;min-height:0;}
+.sim-info{display:flex;justify-content:space-between;align-items:center;flex:0 0 auto;}
+.sim-info p{margin:0;font-size:1.1vmin;opacity:0.85;max-width:60%;}
+.sim-stats{display:flex;gap:1vmin;font-family:'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:1.05vmin;}
+.sim-stats span{background:rgba(0,0,0,0.2);padding:0.5vmin 1vmin;border-radius:0.6vmin;}
+.sim-reset-btn{
+  font-family:'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;font-weight:600;font-size:1.05vmin;
+  background:var(--coral);color:#fff;border:none;border-radius:0.6vmin;
+  padding:0.6vmin 1.3vmin;cursor:pointer;
+}
+.bins{display:flex;gap:1.4vmin;flex:1.15;min-height:0;}
+.bin{
+  flex:1;border-radius:1vmin;padding:1vmin;display:flex;flex-direction:column;min-height:0;
+  border:0.22vmin solid var(--paper);position:relative;
+  transition:box-shadow .15s ease;
+}
+.bin.gen{background:rgba(201,138,46,0.18);}
+.bin.jenis{background:rgba(189,83,52,0.18);}
+.bin.ekosistem{background:rgba(42,111,99,0.22);}
+.bin-glow{box-shadow:0 0 0 0.5vmin rgba(255,255,255,0.5) inset;}
+.bin h4{margin:0 0 0.6vmin 0;font-family:Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;font-size:1.35vmin;display:flex;align-items:center;gap:0.5vmin;}
+.bin-items{flex:1;overflow:auto;display:flex;flex-direction:column;gap:0.4vmin;}
+.bin-item{
+  font-size:0.98vmin;background:rgba(255,255,255,0.14);border-radius:0.5vmin;
+  padding:0.5vmin 0.7vmin;font-family:'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.tray{
+  flex:1;background:rgba(0,0,0,0.18);border-radius:1vmin;padding:1vmin;
+  display:flex;flex-wrap:wrap;gap:0.9vmin;align-content:flex-start;overflow:auto;
+}
+.card{
+  width:15.5vmin;background:var(--paper);color:var(--ink);border-radius:0.7vmin;
+  padding:0.8vmin 0.9vmin;cursor:pointer;border:0.18vmin solid var(--forest-dark);
+  box-shadow:0.2vmin 0.3vmin 0 rgba(0,0,0,0.25);
+  transition:transform .12s ease, box-shadow .12s ease;
+  font-size:1.02vmin;line-height:1.35;
+}
+.card:hover{transform:translateY(-0.3vmin);}
+.card.selected{
+  border-color:var(--gold);box-shadow:0 0 0 0.35vmin rgba(201,138,46,0.5);transform:translateY(-0.4vmin);
+}
+.card .code{
+  font-family:'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:0.85vmin;color:var(--forest-dark);
+  opacity:0.6;display:block;margin-bottom:0.25vmin;
+}
+.card.shake{animation:shake .35s ease;}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  25%{transform:translateX(-0.5vmin);}
+  75%{transform:translateX(0.5vmin);}
+}
+.sim-empty{opacity:0.5;font-size:1vmin;font-style:italic;}
+
+/* ===== LKPD ===== */
+.lkpd-wrap{display:flex;flex-direction:column;gap:1.1vmin;flex:1;min-height:0;}
+.lkpd-top{display:flex;justify-content:space-between;align-items:center;flex:0 0 auto;}
+.lkpd-progress{font-family:'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:1.1vmin;}
+.lkpd-typebadge{
+  font-family:'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;font-weight:600;font-size:0.95vmin;
+  padding:0.4vmin 1vmin;border-radius:1vmin;background:var(--gold);color:var(--forest-dark);
+}
+.lkpd-nav-grid{display:flex;gap:0.35vmin;flex-wrap:wrap;max-width:46%;}
+.nav-dot{
+  width:2.15vmin;height:2.15vmin;border-radius:0.4vmin;
+  background:rgba(243,236,217,0.15);border:0.12vmin solid rgba(243,236,217,0.4);
+  color:var(--paper);font-size:0.85vmin;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-family:'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.nav-dot.current{background:var(--gold);color:var(--forest-dark);border-color:var(--gold);}
+.nav-dot.answered{background:rgba(42,111,99,0.7);}
+.lkpd-body{
+  flex:1;min-height:0;background:rgba(0,0,0,0.16);border-radius:1vmin;
+  padding:1.6vmin 1.9vmin;display:flex;flex-direction:column;overflow:hidden;
+}
+.q-text{font-size:1.35vmin;line-height:1.5;margin:0 0 1.2vmin 0;font-family:Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;font-weight:600;}
+.opt-list{display:flex;flex-direction:column;gap:0.65vmin;overflow:auto;flex:1;}
+.opt{
+  display:flex;align-items:center;gap:0.8vmin;padding:0.75vmin 1vmin;border-radius:0.6vmin;
+  background:rgba(243,236,217,0.08);border:0.15vmin solid rgba(243,236,217,0.25);
+  cursor:pointer;font-size:1.1vmin;transition:background .12s ease;
+}
+.opt:hover{background:rgba(243,236,217,0.16);}
+.opt.picked{background:var(--gold);color:var(--forest-dark);border-color:var(--gold);font-weight:600;}
+.opt .letter{
+  width:2.1vmin;height:2.1vmin;border-radius:50%;border:0.15vmin solid currentColor;
+  display:flex;align-items:center;justify-content:center;font-size:0.9vmin;flex:0 0 auto;
+  font-family:'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.bs-row{display:flex;gap:1.4vmin;flex:1;align-items:center;justify-content:center;}
+.bs-btn{
+  font-family:Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;font-weight:700;font-size:1.8vmin;padding:1.6vmin 4vmin;
+  border-radius:1vmin;cursor:pointer;border:0.2vmin solid var(--paper);background:transparent;color:var(--paper);
+  transition:all .15s ease;
+}
+.bs-btn.picked-true{background:var(--teal);border-color:var(--teal);}
+.bs-btn.picked-false{background:var(--coral);border-color:var(--coral);}
+.dd-wrap{flex:1;display:flex;flex-direction:column;gap:1.6vmin;align-items:center;justify-content:center;}
+.dd-item{
+  background:var(--paper);color:var(--ink);padding:1vmin 2.2vmin;border-radius:0.7vmin;
+  font-size:1.2vmin;font-family:'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;border:0.2vmin solid var(--forest-dark);
+  box-shadow:0.2vmin 0.3vmin 0 rgba(0,0,0,0.25);
+}
+.dd-item.placed{opacity:0.35;}
+.dd-targets{display:flex;gap:1.4vmin;}
+.dd-target{
+  padding:1.1vmin 1.8vmin;border-radius:0.8vmin;border:0.2vmin dashed var(--paper);
+  font-size:1.15vmin;cursor:pointer;text-align:center;min-width:11vmin;
+}
+.dd-target.gen{border-color:var(--gold);}
+.dd-target.jenis{border-color:var(--coral);}
+.dd-target.ekosistem{border-color:var(--teal);}
+.dd-target.picked{background:rgba(243,236,217,0.2);}
+.match-wrap{display:flex;gap:2.2vmin;flex:1;min-height:0;}
+.match-col{flex:1;display:flex;flex-direction:column;gap:0.55vmin;overflow:auto;}
+.match-item{
+  padding:0.75vmin 1vmin;border-radius:0.6vmin;font-size:1.05vmin;cursor:pointer;
+  background:rgba(243,236,217,0.08);border:0.15vmin solid rgba(243,236,217,0.25);
+  transition:background .12s ease;
+}
+.match-item:hover{background:rgba(243,236,217,0.16);}
+.match-item.sel{border-color:var(--gold);background:rgba(201,138,46,0.35);}
+.match-item.matched{background:rgba(42,111,99,0.55);border-color:var(--teal);cursor:default;opacity:0.85;}
+.match-item.wrong{background:var(--coral);border-color:var(--coral);}
+.lkpd-foot{display:flex;justify-content:space-between;align-items:center;flex:0 0 auto;padding-top:0.4vmin;}
+.nav-btn{
+  font-family:'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;font-weight:600;font-size:1.15vmin;
+  background:var(--forest-dark);color:var(--paper);border:0.15vmin solid var(--paper);
+  border-radius:0.6vmin;padding:0.7vmin 1.6vmin;cursor:pointer;
+}
+.nav-btn:disabled{opacity:0.3;cursor:not-allowed;}
+.nav-btn.finish{background:var(--gold);color:var(--forest-dark);border-color:var(--gold);}
+.result-wrap{flex:1;display:flex;gap:2vmin;min-height:0;}
+.result-score{
+  flex:0 0 24vmin;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.2);border-radius:1vmin;gap:0.6vmin;
+}
+.result-score .num{font-family:Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;font-weight:700;font-size:5vmin;color:var(--gold);}
+.result-score .den{font-family:'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:1.2vmin;opacity:0.8;}
+.result-score .pred{font-size:1.3vmin;font-weight:600;padding:0.4vmin 1.2vmin;border-radius:1vmin;background:var(--teal);}
+.result-detail{flex:1;overflow:auto;display:flex;flex-direction:column;gap:0.6vmin;}
+.result-row{display:flex;justify-content:space-between;font-size:1.1vmin;background:rgba(0,0,0,0.15);padding:0.6vmin 1vmin;border-radius:0.5vmin;}
+.result-row b{color:var(--gold);}
+
+/* ===== PENGEMBANG ===== */
+.dev-wrap{display:flex;gap:2vmin;flex:1;min-height:0;}
+.dev-card{
+  flex:1;background:rgba(243,236,217,0.06);border:0.15vmin solid rgba(243,236,217,0.25);
+  border-radius:1vmin;padding:1.6vmin;overflow:auto;
+}
+.dev-card h3{margin:0 0 0.8vmin 0;font-family:Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;color:var(--gold);font-size:1.4vmin;}
+.dev-card p, .dev-card li{font-size:1.08vmin;line-height:1.55;opacity:0.92;}
+.dev-card ul{margin:0;padding-left:1.6vmin;}
+.dev-meta{display:flex;flex-wrap:wrap;gap:0.6vmin;margin-top:1vmin;}
+.dev-meta span{
+  font-family:'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:0.95vmin;background:rgba(0,0,0,0.2);
+  padding:0.5vmin 0.9vmin;border-radius:0.5vmin;
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="frame" id="frame">
+    <div class="hdr">
+      <div class="hdr-title">
+        <div class="stamp">KH<br>Fase&nbsp;E</div>
+        <div class="hdr-text">
+          <h1>Jurnal Ekspedisi Keanekaragaman Hayati</h1>
+          <p>SMAN 14 BATAM — TINGKATAN KEANEKARAGAMAN HAYATI</p>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="Aktif/nonaktifkan suara">♪</button>
+        <button class="icon-btn" onclick="globalReset()" title="Reset seluruh lab">⟲</button>
+      </div>
+    </div>
+    <div class="slide-bar" id="slideBar"></div>
+    <div class="content" id="content">
+      <button class="slide-arrow prev" id="arrowPrev" onclick="prevSlide()" title="Slide sebelumnya">&#8592;</button>
+      <div class="panel" id="panel-cover"></div>
+      <div class="panel" id="panel-teori"></div>
+      <div class="panel" id="panel-prosedur"></div>
+      <div class="panel" id="panel-simulasi"></div>
+      <div class="panel" id="panel-lkpd"></div>
+      <div class="panel" id="panel-pengembang"></div>
+      <button class="slide-arrow next" id="arrowNext" onclick="nextSlide()" title="Slide berikutnya">&#8594;</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ======================================================================
+   AUDIO — sintesis efek suara ringan via Web Audio API (tanpa berkas eksternal)
+   ====================================================================== */
+let audioCtx = null;
+let soundOn = true;
+function ensureAudio(){
+  if(!audioCtx){
+    try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ audioCtx = null; }
+  }
+  if(audioCtx && audioCtx.state === 'suspended'){ audioCtx.resume(); }
+}
+function tone(freq, start, dur, type, gainVal){
+  if(!soundOn || !audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type || 'sine';
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime + start);
+  gain.gain.setValueAtTime(0, audioCtx.currentTime + start);
+  gain.gain.linearRampToValueAtTime(gainVal || 0.08, audioCtx.currentTime + start + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + start + dur);
+  osc.connect(gain).connect(audioCtx.destination);
+  osc.start(audioCtx.currentTime + start);
+  osc.stop(audioCtx.currentTime + start + dur + 0.02);
+}
+function sndClick(){ ensureAudio(); tone(520, 0, 0.06, 'square', 0.05); }
+function sndTab(){ ensureAudio(); tone(360, 0, 0.09, 'sine', 0.06); tone(480,0.04,0.08,'sine',0.05); }
+function sndCorrect(){ ensureAudio(); tone(520,0,0.09,'triangle',0.09); tone(780,0.09,0.14,'triangle',0.09); }
+function sndWrong(){ ensureAudio(); tone(260,0,0.11,'sawtooth',0.08); tone(160,0.09,0.16,'sawtooth',0.08); }
+function sndPlace(){ ensureAudio(); tone(660,0,0.07,'square',0.06); }
+function sndComplete(){ ensureAudio(); [523,659,784,1047].forEach((f,i)=>tone(f, i*0.12, 0.18, 'triangle', 0.09)); }
+function toggleSound(){
+  soundOn = !soundOn;
+  document.getElementById('soundBtn').classList.toggle('off', !soundOn);
+  document.getElementById('soundBtn').textContent = soundOn ? '♪' : '✕';
+  if(soundOn){ ensureAudio(); sndClick(); }
+}
+
+/* ======================================================================
+   SLIDE DECK
+   ====================================================================== */
+const SLIDES = [
+  {id:'cover', label:'Sampul'},
+  {id:'teori', label:'Teori'},
+  {id:'prosedur', label:'Prosedur'},
+  {id:'simulasi', label:'Simulasi'},
+  {id:'lkpd', label:'LKPD'},
+  {id:'pengembang', label:'Pengembang'}
+];
+let activeSlide = 0;
+
+function renderSlideBar(){
+  const el = document.getElementById('slideBar');
+  el.innerHTML = `
+    <div class="slide-counter">${activeSlide+1} / ${SLIDES.length}</div>
+    <div class="slide-dots">
+      ${SLIDES.map((s,i)=>`
+        <div class="slide-dot ${i===activeSlide?'active':''}" onclick="goToSlide(${i})">
+          <div class="dot"></div><div class="lbl">${s.label}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  document.getElementById('arrowPrev').disabled = activeSlide===0;
+  document.getElementById('arrowNext').disabled = activeSlide===SLIDES.length-1;
+}
+function goToSlide(i, dir){
+  if(i<0 || i>=SLIDES.length || i===activeSlide){ return; }
+  const direction = dir || (i>activeSlide ? 'next' : 'prev');
+  activeSlide = i;
+  sndTab();
+  renderSlideBar();
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active','from-next','from-prev'));
+  const panel = document.getElementById('panel-'+SLIDES[activeSlide].id);
+  panel.classList.add('active', direction==='next' ? 'from-next' : 'from-prev');
+}
+function nextSlide(){ goToSlide(activeSlide+1, 'next'); }
+function prevSlide(){ goToSlide(activeSlide-1, 'prev'); }
+function switchTab(id){
+  const i = SLIDES.findIndex(s=>s.id===id);
+  if(i>=0) goToSlide(i);
+}
+document.addEventListener('keydown', (e)=>{
+  if(e.key==='ArrowRight') nextSlide();
+  if(e.key==='ArrowLeft') prevSlide();
+});
+
+/* ======================================================================
+   COVER
+   ====================================================================== */
+function renderCover(){
+  const el = document.getElementById('panel-cover');
+  el.innerHTML = `
+    <div class="cover-wrap">
+      <div class="cover-stamp"><b>KH</b><span>FASE&nbsp;E</span></div>
+      <h2>Lab Maya Biologi &middot; SMAN 14 Batam</h2>
+      <h1>Jurnal Ekspedisi<br>Keanekaragaman Hayati</h1>
+      <p>Menjelajahi tiga tingkatan keanekaragaman hayati — gen, jenis, dan ekosistem — melalui teori, simulasi klasifikasi spesimen, dan LKPD interaktif.</p>
+      <button class="cover-start" onclick="nextSlide()">Mulai Ekspedisi &#8594;</button>
+      <div class="cover-toc">
+        ${SLIDES.slice(1).map(s=>`<button onclick="switchTab('${s.id}')">${s.label}</button>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+/* ======================================================================
+   TEORI
+   ====================================================================== */
+const TEORI = [
+  {
+    kode:'01', nama:'Keanekaragaman Gen', warna:'var(--gold)',
+    def:'Variasi susunan gen (materi genetik) yang terdapat di antara individu-individu dalam satu spesies yang sama, sehingga menghasilkan variasi sifat/penampakan.',
+    contoh:['Varietas mangga: arumanis, manalagi, golek','Varietas padi: IR64, Ciherang, Rojolele','Ras anjing: kintamani, herder, poodle','Variasi warna bulu pada kucing kampung']
+  },
+  {
+    kode:'02', nama:'Keanekaragaman Jenis', warna:'var(--coral)',
+    def:'Variasi yang tampak di antara spesies-spesies berbeda dalam satu genus atau famili, meliputi perbedaan bentuk, ukuran, warna, jumlah, dan kebiasaan hidup.',
+    contoh:['Famili Felidae: kucing, harimau, singa','Famili Fabaceae: kacang tanah, kedelai, kacang panjang','Famili Arecaceae: kelapa, pinang, aren','Beragam jenis burung di satu kawasan hutan']
+  },
+  {
+    kode:'03', nama:'Keanekaragaman Ekosistem', warna:'var(--teal)',
+    def:'Variasi bentuk interaksi antara komunitas makhluk hidup dengan lingkungan fisiknya (abiotik) pada kondisi geografis yang berbeda-beda.',
+    contoh:['Ekosistem mangrove di pesisir Batam','Ekosistem terumbu karang Kepulauan Riau','Ekosistem hutan hujan tropis Kalimantan','Ekosistem sabana & padang lamun']
+  }
+];
+function renderTeori(){
+  const el = document.getElementById('panel-teori');
+  el.innerHTML = `
+    <div class="panel-title">Tiga Tingkatan Keanekaragaman Hayati <span class="sub">TP: mengidentifikasi tingkatan keanekaragaman hayati</span></div>
+    <div class="teori-grid">
+      ${TEORI.map(t=>`
+        <div class="teori-card">
+          <div class="teori-badge" style="background:${t.warna};color:var(--forest-dark);">${t.kode}</div>
+          <h3>${t.nama}</h3>
+          <p>${t.def}</p>
+          <ul class="teori-ex">${t.contoh.map(c=>`<li>${c}</li>`).join('')}</ul>
+          <div class="teori-foot">contoh isu lokal Kepulauan Riau ditandai khusus</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* ======================================================================
+   PROSEDUR
+   ====================================================================== */
+const PROSEDUR = [
+  {t:'Pelajari materi', d:'Baca ringkasan tiga tingkatan keanekaragaman hayati pada tab Teori beserta contohnya.'},
+  {t:'Amati kartu spesimen', d:'Buka tab Simulasi, cermati 9 kartu spesimen yang berisi contoh makhluk hidup/ekosistem.'},
+  {t:'Klasifikasikan', d:'Klik sebuah kartu untuk memilihnya, lalu klik kotak tingkat (Gen/Jenis/Ekosistem) yang sesuai.'},
+  {t:'Perhatikan umpan balik', d:'Dengarkan efek suara dan lihat animasi sebagai tanda jawaban benar atau salah, lalu perbaiki bila keliru.'},
+  {t:'Kerjakan LKPD', d:'Setelah memahami simulasi, buka tab LKPD dan jawab 30 soal evaluasi berbagai bentuk soal.'},
+  {t:'Laporkan hasil', d:'Catat/screenshot skor akhir pada layar hasil LKPD untuk dilaporkan kepada guru Biologi.'}
+];
+function renderProsedur(){
+  const el = document.getElementById('panel-prosedur');
+  el.innerHTML = `
+    <div class="panel-title">Prosedur Penggunaan Lab Maya</div>
+    <div class="prosedur-wrap">
+      <div class="prosedur-list">
+        ${PROSEDUR.map((s,i)=>`
+          <div class="step">
+            <div class="step-num">${i+1}</div>
+            <div class="step-body"><h4>${s.t}</h4><p>${s.d}</p></div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="prosedur-side">
+        <h4>Capaian Pembelajaran</h4>
+        <p style="font-size:1.05vmin;line-height:1.55;">Pemahaman konsep tingkat keanekaragaman makhluk hidup, peranannya, serta kemampuan menciptakan solusi atas permasalahan lingkungan berdasarkan isu lokal, nasional, atau global.</p>
+        <h4>Tujuan Pembelajaran</h4>
+        <ul><li>Mengidentifikasi tingkatan keanekaragaman hayati (gen, jenis, ekosistem)</li></ul>
+        <h4>Alat &amp; Bahan Virtual</h4>
+        <div><span class="tag">Kartu Spesimen</span> <span class="tag">Kotak Klasifikasi</span> <span class="tag">Lembar LKPD Digital</span></div>
+      </div>
+    </div>
+  `;
+}
+
+/* ======================================================================
+   SIMULASI — sortir kartu spesimen ke tingkat keanekaragaman yang tepat
+   ====================================================================== */
+const SPESIMEN = [
+  {id:'SPC-01', label:'Varietas Mangga: Arumanis, Manalagi, Golek', bin:'gen'},
+  {id:'SPC-02', label:'Ras Anjing: Kintamani, Herder, Poodle', bin:'gen'},
+  {id:'SPC-03', label:'Varietas Cabai: Rawit, Keriting, Gendot', bin:'gen'},
+  {id:'SPC-04', label:'Famili Felidae: Kucing, Harimau, Singa', bin:'jenis'},
+  {id:'SPC-05', label:'Famili Fabaceae: Kacang Tanah, Kedelai, Kacang Panjang', bin:'jenis'},
+  {id:'SPC-06', label:'Famili Arecaceae: Kelapa, Pinang, Aren', bin:'jenis'},
+  {id:'SPC-07', label:'Ekosistem Mangrove Pesisir Batam', bin:'ekosistem'},
+  {id:'SPC-08', label:'Ekosistem Terumbu Karang Kepulauan Riau', bin:'ekosistem'},
+  {id:'SPC-09', label:'Ekosistem Hutan Hujan Tropis Kalimantan', bin:'ekosistem'}
+];
+let simState = null;
+function freshSimState(){
+  return {
+    placed:{gen:[], jenis:[], ekosistem:[]},
+    remaining: SPESIMEN.map(s=>s.id),
+    selected:null,
+    score:0,
+    attempts:0
+  };
+}
+function renderSimulasi(){
+  if(!simState) simState = freshSimState();
+  const el = document.getElementById('panel-simulasi');
+  const binMeta = {
+    gen:{label:'Tingkat Gen', cls:'gen'},
+    jenis:{label:'Tingkat Jenis', cls:'jenis'},
+    ekosistem:{label:'Tingkat Ekosistem', cls:'ekosistem'}
+  };
+  el.innerHTML = `
+    <div class="panel-title">Simulasi Klasifikasi Spesimen</div>
+    <div class="sim-wrap">
+      <div class="sim-info">
+        <p>Klik kartu spesimen, lalu klik kotak tingkat keanekaragaman yang sesuai.</p>
+        <div class="sim-stats">
+          <span>Skor: ${simState.score}/9</span>
+          <span>Percobaan: ${simState.attempts}</span>
+          <button class="sim-reset-btn" onclick="resetSim()">Reset Simulasi</button>
+        </div>
+      </div>
+      <div class="bins">
+        ${Object.keys(binMeta).map(k=>`
+          <div class="bin ${binMeta[k].cls}" id="bin-${k}" onclick="placeInBin('${k}')">
+            <h4>${binMeta[k].label}</h4>
+            <div class="bin-items">
+              ${simState.placed[k].length ? simState.placed[k].map(id=>{
+                const s = SPESIMEN.find(x=>x.id===id);
+                return `<div class="bin-item">${s.id} — ${s.label}</div>`;
+              }).join('') : '<span class="sim-empty">Belum ada spesimen</span>'}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="tray" id="simTray">
+        ${simState.remaining.length ? simState.remaining.map(id=>{
+          const s = SPESIMEN.find(x=>x.id===id);
+          return `<div class="card ${simState.selected===id?'selected':''}" id="card-${id}" onclick="selectCard('${id}')"><span class="code">${s.id}</span>${s.label}</div>`;
+        }).join('') : '<span class="sim-empty">Semua spesimen sudah diklasifikasikan. Kerja bagus, peneliti muda!</span>'}
+      </div>
+    </div>
+  `;
+}
+function selectCard(id){
+  sndClick();
+  simState.selected = (simState.selected === id) ? null : id;
+  renderSimulasi();
+}
+function placeInBin(bin){
+  if(!simState.selected) return;
+  const id = simState.selected;
+  const s = SPESIMEN.find(x=>x.id===id);
+  simState.attempts++;
+  if(s.bin === bin){
+    simState.placed[bin].push(id);
+    simState.remaining = simState.remaining.filter(x=>x!==id);
+    simState.selected = null;
+    simState.score++;
+    sndPlace();
+    setTimeout(()=>sndCorrect(), 80);
+    renderSimulasi();
+  } else {
+    sndWrong();
+    const card = document.getElementById('card-'+id);
+    if(card){ card.classList.add('shake'); setTimeout(()=>card.classList.remove('shake'), 350); }
+    const binEl = document.getElementById('bin-'+bin);
+    if(binEl){ binEl.classList.add('bin-glow'); setTimeout(()=>binEl.classList.remove('bin-glow'), 350); }
+  }
+}
+function resetSim(){
+  simState = freshSimState();
+  sndClick();
+  renderSimulasi();
+}
+
+/* ======================================================================
+   LKPD — 30 soal (PG:6, Pilihan Tunggal:6, Benar/Salah:6, Drag&Drop:6, Menjodohkan:6)
+   ====================================================================== */
+const PG = [
+  {q:'Variasi warna dan corak pada kucing kampung (belang, oranye, hitam-putih) termasuk contoh keanekaragaman hayati tingkat...', opts:['Gen','Jenis','Ekosistem','Populasi','Komunitas'], ans:0},
+  {q:'Ditemukannya berbagai varietas padi seperti IR64, Ciherang, dan Rojolele dalam satu spesies Oryza sativa menunjukkan keanekaragaman tingkat...', opts:['Ekosistem','Populasi','Gen','Komunitas','Jenis'], ans:2},
+  {q:'Kelompok hewan dalam satu famili Felidae, misalnya kucing, harimau, dan singa, menggambarkan keanekaragaman hayati tingkat...', opts:['Gen','Jenis','Ekosistem','Individu','Populasi'], ans:1},
+  {q:'Perbedaan kondisi lingkungan antara ekosistem mangrove di pesisir Batam dan ekosistem hutan hujan tropis di Kalimantan merupakan contoh keanekaragaman hayati tingkat...', opts:['Gen','Jenis','Ekosistem','Spesies','Genus'], ans:2},
+  {q:'Faktor utama yang menyebabkan munculnya keanekaragaman gen dalam suatu populasi adalah...', opts:['Perbedaan jenis makanan','Variasi susunan basa nitrogen dalam DNA','Perbedaan lokasi geografis','Interaksi antarspesies','Perubahan iklim global'], ans:1},
+  {q:'Salah satu ancaman terhadap keanekaragaman ekosistem mangrove di wilayah pesisir Kepulauan Riau adalah...', opts:['Perkawinan silang varietas','Migrasi burung','Alih fungsi lahan menjadi kawasan reklamasi','Persaingan antarspesies burung','Mutasi gen alami'], ans:2}
+];
+const PT = [
+  {q:'Manakah pasangan yang tepat menggambarkan keanekaragaman GEN?', opts:['Ayam, bebek, dan angsa','Ayam kampung, ayam broiler, dan ayam bangkok'], ans:1},
+  {q:'Pilih contoh yang tepat untuk keanekaragaman JENIS:', opts:['Berbagai varietas mangga (arumanis, manalagi, golek)','Kelapa, pinang, dan aren dalam famili Arecaceae'], ans:1},
+  {q:'Pilih contoh yang tepat untuk keanekaragaman EKOSISTEM:', opts:['Terumbu karang dan hutan mangrove','Ras anjing kintamani dan herder'], ans:0},
+  {q:'Manakah tingkat keanekaragaman hayati yang menggambarkan variasi DALAM satu spesies?', opts:['Keanekaragaman ekosistem','Keanekaragaman gen'], ans:1},
+  {q:'Manakah tingkat keanekaragaman hayati yang mencakup interaksi makhluk hidup dengan lingkungan fisiknya?', opts:['Keanekaragaman ekosistem','Keanekaragaman gen'], ans:0},
+  {q:'Manakah pernyataan yang tepat tentang hubungan ketiga tingkat keanekaragaman hayati?', opts:['Gen, jenis, dan ekosistem berdiri sendiri tanpa keterkaitan','Keanekaragaman gen mendasari keanekaragaman jenis, dan keduanya berkontribusi pada keanekaragaman ekosistem'], ans:1}
+];
+const BS = [
+  {q:'Keanekaragaman hayati tingkat gen hanya dapat diamati pada tumbuhan, tidak pada hewan.', ans:false},
+  {q:'Perbedaan warna bulu pada burung merpati merupakan contoh keanekaragaman gen.', ans:true},
+  {q:'Terumbu karang, hutan mangrove, dan sabana adalah contoh keanekaragaman tingkat jenis.', ans:false},
+  {q:'Semakin tinggi keanekaragaman hayati suatu ekosistem, ekosistem tersebut cenderung semakin stabil.', ans:true},
+  {q:'Alih fungsi hutan mangrove menjadi area pemukiman tidak berdampak apa pun pada keanekaragaman hayati.', ans:false},
+  {q:'Variasi antarspesies dalam satu famili, seperti kucing dan harimau, termasuk keanekaragaman tingkat jenis.', ans:true}
+];
+const DD = [
+  {label:'Varietas durian: petruk, montong, bawor', ans:'gen'},
+  {label:'Famili Poaceae: padi, jagung, tebu', ans:'jenis'},
+  {label:'Hutan hujan tropis Sumatra', ans:'ekosistem'},
+  {label:'Ras kambing: kacang, etawa, boer', ans:'gen'},
+  {label:'Padang lamun di perairan Batam', ans:'ekosistem'},
+  {label:'Genus Citrus: jeruk nipis, jeruk bali, jeruk lemon', ans:'jenis'}
+];
+const MATCH_PAIRS = [
+  {id:0, term:'Keanekaragaman Gen', def:'Variasi individu dalam satu spesies akibat perbedaan susunan gen'},
+  {id:1, term:'Keanekaragaman Jenis', def:'Variasi antarspesies dalam satu genus atau famili'},
+  {id:2, term:'Keanekaragaman Ekosistem', def:'Variasi interaksi komunitas makhluk hidup dengan lingkungan fisiknya'},
+  {id:3, term:'Konservasi In-Situ', def:'Pelestarian keanekaragaman hayati di habitat aslinya, contoh taman nasional'},
+  {id:4, term:'Konservasi Ex-Situ', def:'Pelestarian keanekaragaman hayati di luar habitat aslinya, contoh kebun binatang'},
+  {id:5, term:'Endemik', def:'Spesies yang hanya ditemukan pada suatu wilayah geografis tertentu'}
+];
+
+function shuffleArr(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+let lkpd = null;
+function freshLkpdState(){
+  return {
+    current: 1,
+    answers: {},              // idx(1-24) -> chosen value
+    matchSelectedTerm: null,
+    matched: {},              // pairId -> true
+    shuffledDefs: shuffleArr(MATCH_PAIRS.map(p=>({id:p.id, def:p.def}))),
+    finished:false
+  };
+}
+function qTypeOf(idx){
+  if(idx>=1 && idx<=6) return 'pg';
+  if(idx>=7 && idx<=12) return 'pt';
+  if(idx>=13 && idx<=18) return 'bs';
+  if(idx>=19 && idx<=24) return 'dd';
+  return 'match';
+}
+const TYPE_LABEL = {pg:'Pilihan Ganda', pt:'Pilihan Tunggal', bs:'Benar / Salah', dd:'Seret & Lepas', match:'Menjodohkan'};
+
+function renderLkpd(){
+  if(!lkpd) lkpd = freshLkpdState();
+  const el = document.getElementById('panel-lkpd');
+  if(lkpd.finished){ el.innerHTML = lkpdResultHtml(); return; }
+
+  const idx = lkpd.current;
+  const type = qTypeOf(idx);
+  let bodyHtml = '';
+
+  if(type==='pg'){
+    const q = PG[idx-1];
+    const picked = lkpd.answers[idx];
+    bodyHtml = `<div class="q-text">${idx}. ${q.q}</div>
+      <div class="opt-list">
+        ${q.opts.map((o,i)=>`
+          <div class="opt ${picked===i?'picked':''}" onclick="answerChoice(${idx},${i})">
+            <span class="letter">${String.fromCharCode(65+i)}</span><span>${o}</span>
+          </div>`).join('')}
+      </div>`;
+  } else if(type==='pt'){
+    const q = PT[idx-7];
+    const picked = lkpd.answers[idx];
+    bodyHtml = `<div class="q-text">${idx}. ${q.q}</div>
+      <div class="opt-list">
+        ${q.opts.map((o,i)=>`
+          <div class="opt ${picked===i?'picked':''}" onclick="answerChoice(${idx},${i})">
+            <span class="letter">${String.fromCharCode(65+i)}</span><span>${o}</span>
+          </div>`).join('')}
+      </div>`;
+  } else if(type==='bs'){
+    const q = BS[idx-13];
+    const picked = lkpd.answers[idx];
+    bodyHtml = `<div class="q-text">${idx}. ${q.q}</div>
+      <div class="bs-row">
+        <button class="bs-btn ${picked===true?'picked-true':''}" onclick="answerChoice(${idx},true)">BENAR</button>
+        <button class="bs-btn ${picked===false?'picked-false':''}" onclick="answerChoice(${idx},false)">SALAH</button>
+      </div>`;
+  } else if(type==='dd'){
+    const q = DD[idx-19];
+    const picked = lkpd.answers[idx];
+    bodyHtml = `<div class="q-text">${idx}. Seret (klik) item berikut ke kotak tingkat keanekaragaman yang sesuai:</div>
+      <div class="dd-wrap">
+        <div class="dd-item ${picked?'placed':''}">${q.label}</div>
+        <div class="dd-targets">
+          ${['gen','jenis','ekosistem'].map(k=>`
+            <div class="dd-target ${k} ${picked===k?'picked':''}" onclick="answerChoice(${idx},'${k}')">${k==='gen'?'GEN':k==='jenis'?'JENIS':'EKOSISTEM'}</div>
+          `).join('')}
+        </div>
+      </div>`;
+  } else {
+    bodyHtml = `<div class="q-text">25–30. Jodohkan istilah di kolom kiri dengan definisi yang tepat di kolom kanan:</div>
+      <div class="match-wrap">
+        <div class="match-col">
+          ${MATCH_PAIRS.map(p=>{
+            const isMatched = lkpd.matched[p.id];
+            const isSel = lkpd.matchSelectedTerm===p.id;
+            return `<div class="match-item ${isMatched?'matched':''} ${isSel?'sel':''}" onclick="selectTerm(${p.id})">${p.term}</div>`;
+          }).join('')}
+        </div>
+        <div class="match-col">
+          ${lkpd.shuffledDefs.map(d=>{
+            const isMatched = lkpd.matched[d.id];
+            return `<div class="match-item ${isMatched?'matched':''}" onclick="selectDef(${d.id})">${d.def}</div>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }
+
+  const answeredCount = Object.keys(lkpd.answers).length + Object.keys(lkpd.matched).length;
+  el.innerHTML = `
+    <div class="panel-title">Lembar Kerja Peserta Didik (LKPD)</div>
+    <div class="lkpd-wrap">
+      <div class="lkpd-top">
+        <div class="lkpd-progress">Soal ${idx <= 24 ? idx : '25–30'} dari 30 &nbsp; <span class="lkpd-typebadge">${TYPE_LABEL[type]}</span> &nbsp; Terjawab: ${answeredCount}/30</div>
+        <div class="lkpd-nav-grid">
+          ${Array.from({length:30},(_,i)=>i+1).map(n=>{
+            const t = qTypeOf(n);
+            const isAns = t==='match' ? lkpd.matched[n-25] : (lkpd.answers[n]!==undefined);
+            const isCur = (t==='match' ? type==='match' : n===idx);
+            return `<div class="nav-dot ${isCur?'current':''} ${isAns?'answered':''}" onclick="goToQuestion(${n})">${n}</div>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="lkpd-body">${bodyHtml}</div>
+      <div class="lkpd-foot">
+        <button class="nav-btn" onclick="prevQuestion()" ${idx<=1?'disabled':''}>&larr; Sebelumnya</button>
+        <button class="sim-reset-btn" onclick="resetLkpd()">Reset LKPD</button>
+        ${idx>=25 ? `<button class="nav-btn finish" onclick="finishLkpd()">Selesai &amp; Lihat Nilai</button>` : `<button class="nav-btn" onclick="nextQuestion()">Selanjutnya &rarr;</button>`}
+      </div>
+    </div>
+  `;
+}
+function answerChoice(idx, val){
+  sndClick();
+  lkpd.answers[idx] = val;
+  renderLkpd();
+}
+function goToQuestion(n){
+  sndClick();
+  lkpd.current = n;
+  renderLkpd();
+}
+function nextQuestion(){
+  sndClick();
+  lkpd.current = Math.min(30, lkpd.current+1);
+  if(lkpd.current>=25) lkpd.current = 25;
+  renderLkpd();
+}
+function prevQuestion(){
+  sndClick();
+  lkpd.current = Math.max(1, lkpd.current-1);
+  renderLkpd();
+}
+function selectTerm(id){
+  if(lkpd.matched[id]) return;
+  sndClick();
+  lkpd.matchSelectedTerm = (lkpd.matchSelectedTerm===id) ? null : id;
+  renderLkpd();
+}
+function selectDef(id){
+  if(lkpd.matched[id]) return;
+  if(lkpd.matchSelectedTerm===null){ sndClick(); return; }
+  if(lkpd.matchSelectedTerm === id){
+    lkpd.matched[id] = true;
+    lkpd.matchSelectedTerm = null;
+    sndCorrect();
+  } else {
+    sndWrong();
+    lkpd.matchSelectedTerm = null;
+  }
+  renderLkpd();
+}
+function computeScore(){
+  let score = 0;
+  const breakdown = {pg:0, pt:0, bs:0, dd:0, match:0};
+  PG.forEach((q,i)=>{ if(lkpd.answers[i+1]===q.ans){score++; breakdown.pg++;} });
+  PT.forEach((q,i)=>{ if(lkpd.answers[i+7]===q.ans){score++; breakdown.pt++;} });
+  BS.forEach((q,i)=>{ if(lkpd.answers[i+13]===q.ans){score++; breakdown.bs++;} });
+  DD.forEach((q,i)=>{ if(lkpd.answers[i+19]===q.ans){score++; breakdown.dd++;} });
+  MATCH_PAIRS.forEach(p=>{ if(lkpd.matched[p.id]){score++; breakdown.match++;} });
+  return {score, breakdown};
+}
+function finishLkpd(){
+  sndComplete();
+  lkpd.finished = true;
+  renderLkpd();
+}
+function lkpdResultHtml(){
+  const {score, breakdown} = computeScore();
+  const pct = Math.round(score/30*100);
+  let pred = 'Perlu Bimbingan';
+  if(pct>=90) pred='Sangat Baik';
+  else if(pct>=75) pred='Baik';
+  else if(pct>=60) pred='Cukup';
+  return `
+    <div class="panel-title">Hasil LKPD</div>
+    <div class="result-wrap">
+      <div class="result-score">
+        <div class="num">${score}</div>
+        <div class="den">dari 30 soal (${pct}%)</div>
+        <div class="pred">${pred}</div>
+      </div>
+      <div class="result-detail">
+        <div class="result-row"><span>Pilihan Ganda</span><b>${breakdown.pg} / 6</b></div>
+        <div class="result-row"><span>Pilihan Tunggal</span><b>${breakdown.pt} / 6</b></div>
+        <div class="result-row"><span>Benar / Salah</span><b>${breakdown.bs} / 6</b></div>
+        <div class="result-row"><span>Seret &amp; Lepas</span><b>${breakdown.dd} / 6</b></div>
+        <div class="result-row"><span>Menjodohkan</span><b>${breakdown.match} / 6</b></div>
+        <div class="result-row" style="margin-top:0.6vmin;"><span>Ingin mengulang?</span><button class="sim-reset-btn" onclick="resetLkpd()">Ulangi LKPD</button></div>
+      </div>
+    </div>
+  `;
+}
+function resetLkpd(){
+  sndClick();
+  lkpd = freshLkpdState();
+  renderLkpd();
+}
+
+/* ======================================================================
+   PENGEMBANG
+   ====================================================================== */
+function renderPengembang(){
+  const el = document.getElementById('panel-pengembang');
+  el.innerHTML = `
+    <div class="panel-title">Tentang Lab Maya Ini</div>
+    <div class="dev-wrap">
+      <div class="dev-card">
+        <h3>Identitas Media</h3>
+        <p><b>Judul:</b> Jurnal Ekspedisi Keanekaragaman Hayati — Tingkatan Keanekaragaman Hayati</p>
+        <p><b>Satuan Pendidikan:</b> SMAN 14 Batam</p>
+        <p><b>Mata Pelajaran:</b> Biologi</p>
+        <p><b>Fase / Jenjang:</b> Fase E (Kelas X, SMA/sederajat)</p>
+        <p><b>Capaian Pembelajaran (CP):</b> Pemahaman konsep tingkat keanekaragaman makhluk hidup, peranannya, serta kemampuan menciptakan solusi atas permasalahan lingkungan berdasarkan isu lokal, nasional, atau global.</p>
+        <p><b>Tujuan Pembelajaran (TP):</b> Mengidentifikasi tingkatan keanekaragaman hayati.</p>
+        <div class="dev-meta">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Web Audio API</span><span>Versi 1.0 — 2026</span>
+        </div>
+      </div>
+      <div class="dev-card">
+        <h3>Tim Pengembang</h3>
+        <p>Disusun oleh Guru Biologi SMAN 14 Batam sebagai media pembelajaran interaktif berbasis lab maya.</p>
+        <p style="opacity:0.7;font-size:0.98vmin;">Kolom ini dapat disunting untuk mencantumkan nama pengembang, kelas yang membantu uji coba, serta tahun penyusunan.</p>
+        <h3 style="margin-top:1.2vmin;">Struktur Lab Maya</h3>
+        <ul>
+          <li>Teori — ringkasan 3 tingkatan keanekaragaman hayati</li>
+          <li>Prosedur — langkah penggunaan lab maya</li>
+          <li>Simulasi — sortir kartu spesimen interaktif</li>
+          <li>LKPD — 30 soal evaluasi 5 bentuk soal</li>
+          <li>Pengembang — informasi media</li>
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+/* ======================================================================
+   GLOBAL RESET & INIT
+   ====================================================================== */
+function globalReset(){
+  const ok = confirm('Reset seluruh lab maya (Simulasi dan LKPD) ke kondisi awal?');
+  if(!ok) return;
+  sndClick();
+  simState = freshSimState();
+  lkpd = freshLkpdState();
+  renderSimulasi();
+  renderLkpd();
+  goToSlide(0);
+}
+
+function init(){
+  renderSlideBar();
+  renderCover();
+  renderTeori();
+  renderProsedur();
+  renderSimulasi();
+  renderLkpd();
+  renderPengembang();
+  document.getElementById('panel-cover').classList.add('active');
+  document.addEventListener('click', ensureAudio, {once:true});
+}
+init();
+</script>
+</body>
+</html>
